@@ -2,8 +2,11 @@ services:
   mongodb:
     image: mongo:7
     container_name: mongo_fullstack
+    restart: always
     ports:
-    - "27019:27017"
+      - "27019:27017"
+    networks:
+      - aula_network     
     volumes:
       - mongo_data:/data/db
 
@@ -16,8 +19,14 @@ services:
       MYSQL_DATABASE: loja_de_carros
     ports:
       - "3307:3306"
+    networks:
+      - aula_network  
     volumes:
-      - mysql_data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql 
+
+networks:
+  aula_network:
+    driver: bridge
 
 volumes:
   mongo_data:
