@@ -10,7 +10,6 @@ async function getAllCars() {
     );
 };
 
-//Buscar por ID
 async function getCarById(id) {
     const [rows] = await db.query (
         'SELECT * FROM carros WHERE id = ?',
@@ -24,7 +23,6 @@ async function getCarById(id) {
     return new Car(row.id, row.modelo, row.marca, row.ano);
 };
 
-// Criar um novo carro
 async function createCar(modelo, marca, ano) {
     const [result] = await db.query(
         'INSERT INTO carros (modelo, marca, ano) VALUES (?, ?, ?)',
@@ -33,7 +31,6 @@ async function createCar(modelo, marca, ano) {
     return result.insertId; // Retorna o ID gerado no MySQL
 }
 
-// Atualizar um carro existente
 async function updateCar(id, modelo, marca, ano) {
     await db.query(
         'UPDATE carros SET modelo = ?, marca = ?, ano = ? WHERE id = ?',
@@ -41,21 +38,14 @@ async function updateCar(id, modelo, marca, ano) {
     );
 }
 
-// Deletar um carro
 async function deleteCar(id) {
     await db.query('DELETE FROM carros WHERE id = ?', [id]);
 }
 
-// Não esqueça de exportar as novas funções!
 module.exports = {
     getAllCars,
     getCarById,
     createCar,
     updateCar,
     deleteCar
-};
-
-module.exports = {
-    getAllCars,
-    getCarById
 };
